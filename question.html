@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For My Sara ♥ – Question</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #ffb6d9; /* soft pink text */
+      overflow: hidden;
+      position: relative;
+      background: #ffd6e8; /* pink where background image doesn't cover */
+    }
+
+    /* Background: you in the suit with flowers */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("images/question.jpg");
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.75;
+      z-index: -2;
+    }
+
+    /* Pink glow frame around the edges */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: 0 0 0 60px rgba(255, 182, 217, 0.85) inset;
+      z-index: -1;
+    }
+
+    .floating-elements {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart,
+    .kitty {
+      position: absolute;
+      opacity: 0.8;
+      will-change: transform;
+    }
+
+    .heart {
+      font-size: 26px;
+      color: #ff8eb8;
+      animation: floatUp 12s linear infinite;
+    }
+
+    .kitty {
+      animation: floatDown 16s linear infinite;
+    }
+
+    .kitty img {
+      width: 42px;
+      height: 42px;
+    }
+
+    .heart:nth-child(1) { left: 5%;  animation-duration: 12s; animation-delay: 0s; }
+    .heart:nth-child(2) { left: 20%; animation-duration: 10s; animation-delay: 2s; }
+    .heart:nth-child(3) { left: 40%; animation-duration: 14s; animation-delay: 1s; }
+    .heart:nth-child(4) { left: 60%; animation-duration: 11s; animation-delay: 3s; }
+    .heart:nth-child(5) { left: 80%; animation-duration: 13s; animation-delay: 4s; }
+    .heart:nth-child(6) { left: 15%; animation-duration: 11s; animation-delay: 5s; }
+    .heart:nth-child(7) { left: 50%; animation-duration: 15s; animation-delay: 0.5s; }
+    .heart:nth-child(8) { left: 70%; animation-duration: 10s; animation-delay: 3.5s; }
+
+    .kitty:nth-child(9)  { left: 10%; animation-delay: 1s; }
+    .kitty:nth-child(10) { left: 35%; animation-delay: 3s; }
+    .kitty:nth-child(11) { left: 55%; animation-delay: 2s; }
+    .kitty:nth-child(12) { left: 75%; animation-delay: 4s; }
+    .kitty:nth-child(13) { left: 90%; animation-delay: 5s; }
+    .kitty:nth-child(14) { left: 25%; animation-delay: 2.5s; }
+    .kitty:nth-child(15) { left: 45%; animation-delay: 0s; }
+    .kitty:nth-child(16) { left: 65%; animation-delay: 4.5s; }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(110vh) scale(0.9) rotate(0deg); }
+      100% { transform: translateY(-10vh) scale(1.1) rotate(15deg); }
+    }
+
+    @keyframes floatDown {
+      0%   { transform: translateY(-10vh) scale(1) rotate(0deg); }
+      100% { transform: translateY(110vh) scale(1.05) rotate(-15deg); }
+    }
+
+    #app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 600px;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 20px;
+      padding: 28px 22px 24px;
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.25),
+        0 0 0 1px rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      text-align: center;
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .question {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .tiny-note {
+      font-size: 12px;
+      opacity: 0.9;
+      margin-top: 12px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+      outline: none;
+    }
+
+    button:active {
+      transform: scale(0.95) translateY(1px);
+      box-shadow: none;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #ff5e7a, #ff99ac);
+      color: #ffffff; /* YES text white */
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      min-width: 110px;
+    }
+
+    .btn-yes:hover {
+      background: linear-gradient(135deg, #ff3b5f, #ff8ba0);
+      transform: translateY(-1px) scale(1.03);
+    }
+
+    .btn-no {
+      background: transparent;
+      color: #ffffff; /* NO text white */
+      border: 2px dashed rgba(255, 255, 255, 0.7);
+      min-width: 90px;
+      position: absolute;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 22px 18px 20px;
+      }
+      .question {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-elements">
+    <span class="heart">&hearts;</span>
+    <span class="heart">&hearts;</span>
+    <span class="heart">&hearts;</span>
+    <span class="heart">&hearts;</span>
+    <span class="heart">&hearts;</span>
+    <span class="heart">&hearts;</span>
+    <span class="heart">&hearts;</span>
+    <span class="heart">&hearts;</span>
+
+    <span class="kitty"><img src="images/hello-kitty.png" alt="Hello Kitty" /></span>
+    <span class="kitty"><img src="images/hello-kitty.png" alt="Hello Kitty" /></span>
+    <span class="kitty"><img src="images/hello-kitty.png" alt="Hello Kitty" /></span>
+    <span class="kitty"><img src="images/hello-kitty.png" alt="Hello Kitty" /></span>
+    <span class="kitty"><img src="images/hello-kitty.png" alt="Hello Kitty" /></span>
+    <span class="kitty"><img src="images/hello-kitty.png" alt="Hello Kitty" /></span>
+    <span class="kitty"><img src="images/hello-kitty.png" alt="Hello Kitty" /></span>
+    <span class="kitty"><img src="images/hello-kitty.png" alt="Hello Kitty" /></span>
+  </div>
+
+  <div id="app">
+    <div class="card" id="question-card">
+      <div class="question">
+        Will you be my valentine forever, Sara?
+      </div>
+      <div class="buttons" id="answers" style="position: relative; height: 80px; justify-content: center;">
+        <button class="btn-yes" id="yes-btn">Yes</button>
+        <button class="btn-no" id="no-btn" style="top: 35px; left: 55%;">No</button>
+      </div>
+      <p class="tiny-note">
+Be a good Girl and pick the right answer      </p>
+    </div>
+  </div>
+
+  <script>
+    // Runaway "No" button – teleports AWAY from the cursor when hovered; never overlaps Yes
+    const noBtn = document.getElementById("no-btn");
+    const yesBtn = document.getElementById("yes-btn");
+    const answersEl = document.getElementById("answers");
+
+    let cursorX = 0, cursorY = 0;
+    document.addEventListener("mousemove", (e) => {
+      cursorX = e.clientX;
+      cursorY = e.clientY;
+    });
+
+    function moveNoButton(e) {
+      const containerRect = answersEl.getBoundingClientRect();
+      const noRect = noBtn.getBoundingClientRect();
+      const yesRect = yesBtn.getBoundingClientRect();
+      const padding = 10;
+      const gap = 8;
+
+      const yesLeft = yesRect.left - containerRect.left;
+      const yesTop = yesRect.top - containerRect.top;
+      const yesRight = yesLeft + yesRect.width;
+      const yesBottom = yesTop + yesRect.height;
+
+      const maxLeft = containerRect.width - noRect.width - padding * 2;
+      const maxTop = containerRect.height - noRect.height - padding * 2;
+      const centerX = containerRect.left + containerRect.width / 2;
+      const centerY = containerRect.top + containerRect.height / 2;
+
+      // Put No on the OPPOSITE side of the container from the cursor
+      const cursorOnLeft = cursorX < centerX;
+      const cursorOnTop = cursorY < centerY;
+      const halfW = maxLeft / 2;
+      const halfH = maxTop / 2;
+
+      let left = padding;
+      let top = padding;
+      for (let i = 0; i < 40; i++) {
+        if (cursorOnLeft) {
+          left = padding + halfW + Math.random() * Math.max(0, halfW - padding);
+        } else {
+          left = padding + Math.random() * Math.max(0, halfW - padding);
+        }
+        if (cursorOnTop) {
+          top = padding + halfH + Math.random() * Math.max(0, halfH - padding);
+        } else {
+          top = padding + Math.random() * Math.max(0, halfH - padding);
+        }
+        const noRight = left + noRect.width;
+        const noBottom = top + noRect.height;
+        const overlapsYes = !(noRight + gap < yesLeft || left - gap > yesRight || noBottom + gap < yesTop || top - gap > yesBottom);
+        if (!overlapsYes) break;
+      }
+
+      noBtn.style.left = left + "px";
+      noBtn.style.top = top + "px";
+      if (e) e.preventDefault();
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("focus", (e) => moveNoButton(e));
+    noBtn.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+      moveNoButton(e);
+    });
+    noBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      moveNoButton(e);
+    });
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      if (e.touches && e.touches[0]) {
+        cursorX = e.touches[0].clientX;
+        cursorY = e.touches[0].clientY;
+      }
+      moveNoButton(e);
+    });
+
+    yesBtn.addEventListener("click", () => {
+      window.location.href = "/yes.html";
+    });
+  </script>
+</body>
+</html>
+

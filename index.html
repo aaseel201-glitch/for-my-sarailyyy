@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For My Sara ♥</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Cute fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #ffb6d9; /* soft pink text everywhere by default */
+      overflow: hidden;
+      position: relative;
+      background: #ffd6e8; /* pink where background image doesn't cover */
+    }
+
+    /* Default background for welcome page */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("images/yumm.jpg");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.55;
+      z-index: -2;
+    }
+
+    /* Background when asking the question (your suit + flowers) */
+    body.question-bg::before {
+      background-image: url("images/question.jpg");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.6;
+    }
+
+    /* Background after she clicks YES (family / kids hugging) */
+    body.yes-bg::before {
+      background-image: url("images/finnn.jpg");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.65;
+    }
+
+    /* Pink glow frame around the edges (about 1 inch) */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: 0 0 0 60px rgba(255, 182, 217, 0.85) inset;
+      z-index: -1;
+    }
+
+    .floating-elements {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart,
+    .kitty {
+      position: absolute;
+      opacity: 0.8;
+      will-change: transform;
+    }
+
+    .heart {
+      font-size: 26px;
+      color: #ff8eb8;
+      animation: floatUp 12s linear infinite;
+    }
+
+    .kitty {
+      animation: floatDown 16s linear infinite;
+    }
+
+    .kitty img {
+      width: 42px;
+      height: 42px;
+    }
+
+    /* A few preset positions; they loop */
+    .heart:nth-child(1) { left: 5%;  animation-duration: 12s; animation-delay: 0s; }
+    .heart:nth-child(2) { left: 20%; animation-duration: 10s; animation-delay: 2s; }
+    .heart:nth-child(3) { left: 40%; animation-duration: 14s; animation-delay: 1s; }
+    .heart:nth-child(4) { left: 60%; animation-duration: 11s; animation-delay: 3s; }
+    .heart:nth-child(5) { left: 80%; animation-duration: 13s; animation-delay: 4s; }
+    .heart:nth-child(6) { left: 15%; animation-duration: 11s; animation-delay: 5s; }
+    .heart:nth-child(7) { left: 50%; animation-duration: 15s; animation-delay: 0.5s; }
+    .heart:nth-child(8) { left: 70%; animation-duration: 10s; animation-delay: 3.5s; }
+
+    .kitty:nth-child(9)  { left: 10%; animation-delay: 1s; }
+    .kitty:nth-child(10) { left: 35%; animation-delay: 3s; }
+    .kitty:nth-child(11) { left: 55%; animation-delay: 2s; }
+    .kitty:nth-child(12) { left: 75%; animation-delay: 4s; }
+    .kitty:nth-child(13) { left: 90%; animation-delay: 5s; }
+    .kitty:nth-child(14) { left: 25%; animation-delay: 2.5s; }
+    .kitty:nth-child(15) { left: 45%; animation-delay: 0s; }
+    .kitty:nth-child(16) { left: 65%; animation-delay: 4.5s; }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(110vh) scale(0.9) rotate(0deg); }
+      100% { transform: translateY(-10vh) scale(1.1) rotate(15deg); }
+    }
+
+    @keyframes floatDown {
+      0%   { transform: translateY(-10vh) scale(1) rotate(0deg); }
+      100% { transform: translateY(110vh) scale(1.05) rotate(-15deg); }
+    }
+
+    #app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 600px;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 20px;
+      padding: 28px 22px 24px;
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.25),
+        0 0 0 1px rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      text-align: center;
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card h1 {
+      font-family: "Parisienne", cursive;
+      font-size: 40px;
+      margin-bottom: 10px;
+      line-height: 1.25;
+      color: #c41e3a;
+    }
+
+    .card h2 {
+      font-family: "Parisienne", cursive;
+      font-size: 34px;
+      margin-bottom: 12px;
+      color: #c41e3a;
+    }
+
+    .accent {
+      color: #c41e3a;
+      text-shadow: 0 0 14px rgba(255, 255, 255, 0.5);
+    }
+
+    .card p {
+      font-size: 16px;
+      margin: 8px 0 18px;
+      line-height: 1.5;
+      color: #d6455a;
+    }
+
+    .tagline {
+      font-size: 14px;
+      color: #d6455a;
+      opacity: 0.9;
+      margin-bottom: 16px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+      outline: none;
+    }
+
+    button:active {
+      transform: scale(0.95) translateY(1px);
+      box-shadow: none;
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, #ffe0f2, #ffb6d9);
+      color: #c94b7a;
+      box-shadow: 0 10px 20px rgba(255, 182, 217, 0.6);
+    }
+
+    .btn-next:hover {
+      background: linear-gradient(135deg, #ffd1ec, #ff9ac8);
+      transform: translateY(-1px) scale(1.02);
+    }
+
+    /* YES: white text with pink background */
+    .btn-yes {
+      background: linear-gradient(135deg, #ff5e7a, #ff99ac);
+      color: #ffffff;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      min-width: 110px;
+    }
+
+    .btn-yes:hover {
+      background: linear-gradient(135deg, #ff3b5f, #ff8ba0);
+      transform: translateY(-1px) scale(1.03);
+    }
+
+    /* NO: white text */
+    .btn-no {
+      background: transparent;
+      color: #ffffff;
+      border: 2px dashed rgba(255, 255, 255, 0.7);
+      min-width: 90px;
+      position: absolute;
+    }
+
+    .question {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .tiny-note {
+      font-size: 12px;
+      opacity: 0.9;
+      margin-top: 12px;
+    }
+
+    /* Make the final "I love you" bigger when yes-bg is active */
+    body.yes-bg .question {
+      font-size: 28px;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 22px 18px 20px;
+      }
+      .card h1 {
+        font-size: 32px;
+      }
+      .card h2 {
+        font-size: 28px;
+      }
+      .question {
+        font-size: 18px;
+      }
+      body.yes-bg .question {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating hearts & Hello Kittys -->
+  <div class="floating-elements">
+    <span class="heart">&hearts;</span>
+    <span class="heart">&hearts;</span>
+    <span class="heart">&hearts;</span>
+    <span class="heart">&hearts;</span>
+    <span class="heart">&hearts;</span>
+    <span class="heart">&hearts;</span>
+    <span class="heart">&hearts;</span>
+    <span class="heart">&hearts;</span>
+
+    <!-- Real Hello Kitty image (repeated) -->
+    <span class="kitty"><img src="images/hello-kitty.png" alt="Hello Kitty" /></span>
+    <span class="kitty"><img src="images/hello-kitty.png" alt="Hello Kitty" /></span>
+    <span class="kitty"><img src="images/hello-kitty.png" alt="Hello Kitty" /></span>
+    <span class="kitty"><img src="images/hello-kitty.png" alt="Hello Kitty" /></span>
+    <span class="kitty"><img src="images/hello-kitty.png" alt="Hello Kitty" /></span>
+    <span class="kitty"><img src="images/hello-kitty.png" alt="Hello Kitty" /></span>
+    <span class="kitty"><img src="images/hello-kitty.png" alt="Hello Kitty" /></span>
+    <span class="kitty"><img src="images/hello-kitty.png" alt="Hello Kitty" /></span>
+  </div>
+
+  <div id="app">
+    <!-- Step 1: Welcome only -->
+    <div class="card" id="step-welcome">
+      <h1>Hey my Sara,</h1>
+      <p class="tagline">
+        This little corner of the internet is just for you,
+        from your dear baby Ahmed.
+      </p>
+      <p>
+        I made this to remind you how special you are to me,
+        and how lucky I feel to have you.
+      </p>
+      <div class="buttons">
+        <button class="btn-next" id="btn-welcome-next">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 2: What I love about you (hidden until Next clicked) -->
+    <div class="card" id="step-love" hidden>
+      <h2 class="accent">What I love about you</h2>
+      <p>
+        I love your name love saying it, I love your eyes I want my kids to have them, I love your attitude when u get mad at me its the cutest thing, I love your chariness and kindness reminds me of my mother that's why I feel home with u, I love your freakiness love matching it, I love your body its perfect n turns me on fr, I love ur obedience u listen to me when i tell u something thats why if u asked me something u could always get it from me, I love your lips if only i could make em swollen by mine now:(, I love your voice my favorite thing to listen to, I love your fashion style u could wear anything and make it look good, I love everything about you so if i were to write everything i love about u ill never be able to finish talking about u
+      </p>
+      <div class="buttons">
+        <button class="btn-next" onclick="window.location.href='/question.html'">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("btn-welcome-next").addEventListener("click", function() {
+      document.getElementById("step-welcome").hidden = true;
+      document.getElementById("step-love").hidden = false;
+    });
+  </script>
+</body>
+</html>

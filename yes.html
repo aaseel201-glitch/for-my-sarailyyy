@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For My Sara ♥ – I love you</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #ffb6d9; /* soft pink text */
+      overflow: hidden;
+      position: relative;
+      background: #ffd6e8; /* pink where background image doesn't cover */
+    }
+
+    /* Background: family / kids hugging */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("images/finnn.jpg");
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.9;
+      z-index: -2;
+    }
+
+    /* Pink glow frame around the edges */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: 0 0 0 60px rgba(255, 182, 217, 0.85) inset;
+      z-index: -1;
+    }
+
+    .floating-elements {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart,
+    .kitty {
+      position: absolute;
+      opacity: 0.8;
+      will-change: transform;
+    }
+
+    .heart {
+      font-size: 26px;
+      color: #ff8eb8;
+      animation: floatUp 12s linear infinite;
+    }
+
+    .kitty {
+      animation: floatDown 16s linear infinite;
+    }
+
+    .kitty img {
+      width: 42px;
+      height: 42px;
+    }
+
+    .heart:nth-child(1) { left: 5%;  animation-duration: 12s; animation-delay: 0s; }
+    .heart:nth-child(2) { left: 20%; animation-duration: 10s; animation-delay: 2s; }
+    .heart:nth-child(3) { left: 40%; animation-duration: 14s; animation-delay: 1s; }
+    .heart:nth-child(4) { left: 60%; animation-duration: 11s; animation-delay: 3s; }
+    .heart:nth-child(5) { left: 80%; animation-duration: 13s; animation-delay: 4s; }
+    .heart:nth-child(6) { left: 15%; animation-duration: 11s; animation-delay: 5s; }
+    .heart:nth-child(7) { left: 50%; animation-duration: 15s; animation-delay: 0.5s; }
+    .heart:nth-child(8) { left: 70%; animation-duration: 10s; animation-delay: 3.5s; }
+
+    .kitty:nth-child(9)  { left: 10%; animation-delay: 1s; }
+    .kitty:nth-child(10) { left: 35%; animation-delay: 3s; }
+    .kitty:nth-child(11) { left: 55%; animation-delay: 2s; }
+    .kitty:nth-child(12) { left: 75%; animation-delay: 4s; }
+    .kitty:nth-child(13) { left: 90%; animation-delay: 5s; }
+    .kitty:nth-child(14) { left: 25%; animation-delay: 2.5s; }
+    .kitty:nth-child(15) { left: 45%; animation-delay: 0s; }
+    .kitty:nth-child(16) { left: 65%; animation-delay: 4.5s; }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(110vh) scale(0.9) rotate(0deg); }
+      100% { transform: translateY(-10vh) scale(1.1) rotate(15deg); }
+    }
+
+    @keyframes floatDown {
+      0%   { transform: translateY(-10vh) scale(1) rotate(0deg); }
+      100% { transform: translateY(110vh) scale(1.05) rotate(-15deg); }
+    }
+
+    .side-text {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: "Parisienne", cursive;
+      font-size: 44px;
+      color: #c41e3a;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .side-text.left {
+      left: 8%;
+    }
+
+    .side-text.right {
+      right: 8%;
+      left: auto;
+    }
+
+    .btn-next {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ffe0f2, #ffb6d9);
+      color: #c94b7a;
+      box-shadow: 0 10px 20px rgba(255, 182, 217, 0.6);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+      z-index: 1;
+    }
+
+    .btn-next:hover {
+      background: linear-gradient(135deg, #ffd1ec, #ff9ac8);
+      transform: translateX(-50%) translateY(-1px) scale(1.02);
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-elements">
+    <span class="heart">&hearts;</span>
+    <span class="heart">&hearts;</span>
+    <span class="heart">&hearts;</span>
+    <span class="heart">&hearts;</span>
+    <span class="heart">&hearts;</span>
+    <span class="heart">&hearts;</span>
+    <span class="heart">&hearts;</span>
+    <span class="heart">&hearts;</span>
+
+    <span class="kitty"><img src="images/hello-kitty.png" alt="Hello Kitty" /></span>
+    <span class="kitty"><img src="images/hello-kitty.png" alt="Hello Kitty" /></span>
+    <span class="kitty"><img src="images/hello-kitty.png" alt="Hello Kitty" /></span>
+    <span class="kitty"><img src="images/hello-kitty.png" alt="Hello Kitty" /></span>
+    <span class="kitty"><img src="images/hello-kitty.png" alt="Hello Kitty" /></span>
+    <span class="kitty"><img src="images/hello-kitty.png" alt="Hello Kitty" /></span>
+    <span class="kitty"><img src="images/hello-kitty.png" alt="Hello Kitty" /></span>
+    <span class="kitty"><img src="images/hello-kitty.png" alt="Hello Kitty" /></span>
+    <span class="kitty"><img src="images/hello-kitty.png" alt="Hello Kitty" /></span>
+    <span class="kitty"><img src="images/hello-kitty.png" alt="Hello Kitty" /></span>
+  </div>
+
+  <div class="side-text left">I love you</div>
+  <div class="side-text right">I love you</div>
+  <button class="btn-next" onclick="window.location.href='/index.html'">
+    Back to the beginning
+  </button>
+</body>
+</html>
+
